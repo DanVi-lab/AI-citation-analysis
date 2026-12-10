@@ -58,7 +58,7 @@ Bộ lọc OpenAlex giới hạn vào bài dạng `article`, tiếng Anh, có DO
 
 ## 5. Thiết kế thực nghiệm và chỉ số đánh giá
 
-- Chia train/test 80/20 theo năm xuất bản với seed 42. S4 và S5 dùng chung phân tập lưu theo `paper_id`.
+- Chia train/test 80/20 theo năm xuất bản với seed 42. Notebook `01` đọc thiết lập chia tập từ `src/config.py`. S4 và S5 đọc cùng tệp phân tập đã lưu theo `paper_id`.
 - Dùng validation hoặc cross-validation trong train để chọn đặc trưng, thiết lập tiền xử lý học từ dữ liệu và cấu hình. Dùng test để đánh giá sau khi chốt cấu hình.
 - Tính MAE, RMSE và R² trên cùng các bài báo test, trên thang lượt trích dẫn gốc. Báo cáo cỡ mẫu và điểm chênh lệch so với baseline. Phân tích thêm sai số theo năm và nhóm trích dẫn.
 - Báo cáo IRR và CI 95% cho hồi quy. Dùng Permutation Importance để phân tích mức độ phụ thuộc của hiệu năng vào đặc trưng. SHAP là phần mở rộng.
@@ -152,6 +152,7 @@ Tạo dữ liệu sạch, tài liệu mô tả biến và tập train/test dùng
 | Tệp | Nội dung |
 | --- | --- |
 | `notebooks/01_Data_Preparation.ipynb` và `src/preprocessing.py` | Quy trình làm sạch, tạo biến, chia tập và logic dùng chung |
+| `src/config.py` | Đường dẫn dữ liệu và đầu ra, tên cột dùng chung, seed và tỷ lệ chia test |
 | `data/processed/openalex_ai_papers_clean.csv` | Dữ liệu sạch theo từng bài báo, dùng cho S1–S5 và dashboard |
 | `data/processed/split_assignments.csv` | Phân tập cố định để S4 và S5 ghép bằng `paper_id` |
 | `data/data_dictionary.md` | Tên biến, kiểu dữ liệu, ý nghĩa, cách tạo, giá trị thiếu và vai trò |
@@ -319,6 +320,7 @@ Cây dưới đây là cấu trúc đích, giữ nguyên tên hai PDF tham chi�
 │   ├── 05_S4_Regression.ipynb
 │   └── 06_S5_Evaluation.ipynb
 ├── src/
+│   ├── config.py
 │   └── preprocessing.py
 ├── outputs/
 │   ├── tables/
@@ -335,6 +337,8 @@ Cây dưới đây là cấu trúc đích, giữ nguyên tên hai PDF tham chi�
 Luồng chạy chính là `00 → 01 → 02–04 → 05 → 06 → dashboard và báo cáo`. Ba notebook `02–04` có thể chạy song song sau khi có dữ liệu sạch. `06` có thể chuẩn bị baseline và Random Forest song song với `05`, rồi ghép dự đoán khi S4 bàn giao.
 
 ### 11.2. Quy ước bàn giao
+
+- `src/config.py` khai báo đường dẫn CSV gốc, CSV sạch, `split_assignments.csv` và `outputs/`, cùng tên cột `paper_id`, `cited_by_count` và `publication_year`. Thiết lập chung gồm `RANDOM_STATE = 42` và `TEST_SIZE = 0.20`. Lưu siêu tham số riêng của Random Forest cùng kết quả thực nghiệm trong notebook `06`.
 
 - Giữ CSV gốc theo bản chụp; ghi thông tin truy vấn, thời điểm chụp nếu biết và seed lấy mẫu trong `data/data_snapshot.md`.
 - Lưu bảng, biểu đồ và dự đoán ở ba thư mục con của `outputs/`. Tệp dự đoán chứa một dòng trên mỗi `paper_id`; bảng tổng hợp ghi phạm vi, cỡ mẫu và thang đo.
