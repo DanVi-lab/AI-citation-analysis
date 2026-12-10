@@ -1,0 +1,20 @@
+# Local Jupyter kernel and OpenAlex data collection
+ipykernel
+requests
+
+# Data preparation and exploratory analysis
+numpy
+pandas
+matplotlib
+seaborn
+
+# Statistical tests, post-hoc comparisons, and count regression
+scipy
+statsmodels
+scikit-posthocs
+
+# Validation, Random Forest, and evaluation
+scikit-learn
+
+# Dashboard
+streamlit
