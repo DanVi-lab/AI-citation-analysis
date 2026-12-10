@@ -1,0 +1,16 @@
+﻿metric,before,after,publication_year,split
+rows,5000,5000,,
+columns,25,32,,
+missing_cells,73,2065,,
+zero_citations,905,905,,
+max_citations,1939,1939,,
+rows_by_year_and_split,,200,2020,test
+rows_by_year_and_split,,800,2020,train
+rows_by_year_and_split,,200,2021,test
+rows_by_year_and_split,,800,2021,train
+rows_by_year_and_split,,200,2022,test
+rows_by_year_and_split,,800,2022,train
+rows_by_year_and_split,,200,2023,test
+rows_by_year_and_split,,800,2023,train
+rows_by_year_and_split,,200,2024,test
+rows_by_year_and_split,,800,2024,train
