@@ -1,0 +1,15 @@
+﻿variable,group,n,mean,median,iqr,median_2020,median_2021,median_2022,median_2023,median_2024
+access_group,Open Access,3926,32.830616403464084,8.0,23.0,10.0,11.0,9.0,7.0,6.0
+access_group,Closed Access,1074,19.67970204841713,8.0,20.0,8.0,9.0,8.0,7.0,7.0
+oa_status,gold,1417,33.745942131263234,13.0,24.0,19.0,16.0,13.0,11.0,9.0
+oa_status,diamond,1076,16.306691449814128,3.0,8.0,3.0,4.0,4.0,3.0,2.0
+oa_status,closed,1074,19.67970204841713,8.0,20.0,8.0,9.0,8.0,7.0,7.0
+oa_status,hybrid,682,36.70381231671554,10.0,28.75,16.0,15.5,10.0,8.0,8.0
+oa_status,green,510,70.7921568627451,19.0,40.75,25.0,19.0,18.5,14.0,16.0
+oa_status,bronze,241,9.929460580912863,3.0,9.0,4.0,5.0,3.0,2.0,1.0
+primary_topic,Sentiment Analysis and Opinion Mining,344,17.662790697674417,6.0,22.0,8.0,10.5,8.0,4.0,2.0
+primary_topic,AI in cancer detection,340,29.376470588235293,13.0,31.0,23.0,24.0,11.5,10.5,6.0
+primary_topic,Metaheuristic Optimization Algorithms Research,313,33.456869009584665,9.0,17.0,9.0,9.0,8.0,9.0,7.5
+primary_topic,Ethics and Social Impacts of AI,266,44.15413533834587,19.0,55.0,23.0,32.0,37.0,15.0,12.5
+primary_topic,Privacy-Preserving Technologies in Data,262,51.61832061068702,16.5,35.75,27.0,21.5,28.0,19.0,8.0
+primary_topic,Emotion and Mood Recognition,238,38.61344537815126,11.0,27.75,26.0,13.0,11.0,6.0,8.5

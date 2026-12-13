@@ -1,0 +1,4 @@
+﻿comparison,test,n,statistic,p_value,effect_type,effect_size,median_difference,median_difference_ci_low,median_difference_ci_high,p_holm
+Truy cập,Mann–Whitney U,5000,2198505.0,0.03108709528357475,Rank-biserial,0.04280445219806639,0.0,-1.0,2.0,0.03108709528357475
+Trạng thái OA,Kruskal–Wallis,5000,549.1218696724696,1.978761587142955e-116,Epsilon-squared,0.10984634320313455,,,,5.936284761428865e-116
+Chủ đề,Kruskal–Wallis,1763,71.75754171098113,4.4126039711239924e-14,Epsilon-squared,0.040725052049365,,,,8.825207942247985e-14

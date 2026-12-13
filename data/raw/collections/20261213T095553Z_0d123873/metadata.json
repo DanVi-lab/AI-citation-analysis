@@ -1,0 +1,16 @@
+{
+  "started_at_utc": "2026-12-13T09:55:53.550378+00:00",
+  "reference_year": 2026,
+  "configuration": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "per_year": 1000,
+    "seed": 42,
+    "filter": "primary_topic.subfield.id:1702,type:article,has_doi:true,has_abstract:true,language:en"
+  }
+}

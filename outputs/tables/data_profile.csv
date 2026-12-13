@@ -1,7 +1,7 @@
 ﻿Tên cột,Kiểu dữ liệu,Số giá trị thiếu
 paper_id,str,0
 doi,str,0
-title,str,1
+title,str,0
 publication_year,int64,0
 publication_month,int64,0
 paper_age,int64,0
@@ -13,11 +13,11 @@ field,str,0
 authors_count,int64,0
 countries_count,int64,0
 institutions_count,int64,0
-international_collaboration,bool,0
+international_collaboration,object,469
 is_open_access,bool,0
 oa_status,str,0
-journal_or_conference,str,36
-source_type,str,36
+journal_or_conference,str,18
+source_type,str,18
 reference_count,int64,0
 has_abstract,bool,0
 abstract_word_count,int64,0

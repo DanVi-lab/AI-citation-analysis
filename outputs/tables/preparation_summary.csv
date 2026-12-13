@@ -1,9 +1,9 @@
 ﻿metric,before,after,publication_year,split
 rows,5000,5000,,
 columns,25,32,,
-missing_cells,73,2065,,
-zero_citations,905,905,,
-max_citations,1939,1939,,
+missing_cells,505,2128,,
+zero_citations,589,589,,
+max_citations,8940,8940,,
 rows_by_year_and_split,,200,2020,test
 rows_by_year_and_split,,800,2020,train
 rows_by_year_and_split,,200,2021,test

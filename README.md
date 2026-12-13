@@ -34,7 +34,9 @@ Mô tả phân phối trích dẫn, kiểm tra khác biệt giữa các nhóm, p
 
 Chốt đơn vị phân tích là một bài báo. Mẫu cân bằng theo năm phục vụ so sánh trong mẫu. Mục tiêu mô hình là ước lượng số trích dẫn tích lũy tại thời điểm chụp. Chốt trước thước đo MAE, RMSE, R² và nguyên tắc dùng chung tập test.
 
+Bản dữ liệu thu thập ngày 13/12/2026 có 5.000 bài, 25 cột và đúng 1.000 bài mỗi năm 2020–2024. Trích dẫn trung bình là 30,0058, trung vị 8, phương sai mẫu 26.231,7685, cực đại 8.940; có 589 bài chưa có trích dẫn và 57 chủ đề. Xem [thông tin bản chụp](data/data_snapshot.md) và [data dictionary](data/data_dictionary.md) để đối chiếu chi tiết.
 
+Số liệu trong proposal là mốc tham khảo của mẫu cũ. Hai mẫu khác nhau về thành phần bài báo, nên chênh lệch thống kê giữa hai bản không được diễn giải thành mức tăng trích dẫn của cùng một tập bài.
 
 | Thành phần | Trường tiêu biểu |
 | --- | --- |
@@ -58,9 +60,9 @@ Bộ lọc OpenAlex giới hạn vào bài dạng `article`, tiếng Anh, có DO
 
 ## 5. Thiết kế thực nghiệm và chỉ số đánh giá
 
-- Chia train/test 80/20 theo năm xuất bản với seed 42. Notebook `01` đọc thiết lập chia tập từ `src/config.py`. S4 và S5 đọc cùng tệp phân tập đã lưu theo `paper_id`.
-- Dùng validation hoặc cross-validation trong train để chọn đặc trưng, thiết lập tiền xử lý học từ dữ liệu và cấu hình. Dùng test để đánh giá sau khi chốt cấu hình.
-- Tính MAE, RMSE và R² trên cùng các bài báo test, trên thang lượt trích dẫn gốc. Báo cáo cỡ mẫu và điểm chênh lệch so với baseline. Phân tích thêm sai số theo năm và nhóm trích dẫn.
+- Chia train/test 80/20, phân tầng theo năm xuất bản với seed 42: 4.000 bài train và 1.000 bài test. Notebook `01` đọc thiết lập chia tập từ `src/config.py`. S4 và S5 đọc cùng tệp phân tập đã lưu theo `paper_id`. Cách chia này đánh giá trên các bài khác trong cùng phạm vi năm, chưa đánh giá dự báo cho năm tương lai.
+- S1–S3 mô tả toàn mẫu để trả lời G1–G3. Mọi lựa chọn biến dựa trên quan hệ với trích dẫn, điền giá trị thiếu, mã hóa và chọn cấu hình cho S4–S5 chỉ dùng train/validation. Không chọn biến theo p-value trên toàn mẫu. Khi cross-validation, fit các bước học từ dữ liệu trong phần train của từng fold; dùng test sau khi chốt cấu hình.
+- Dùng MAE làm tiêu chí chính để chọn cấu hình trên validation; báo cáo thêm RMSE và R². Tính cả ba chỉ số trên cùng các bài báo test, trên thang lượt trích dẫn gốc. Báo cáo cỡ mẫu và điểm chênh lệch so với baseline; phân tích thêm sai số theo năm và nhóm trích dẫn vì RMSE nhạy với cực trị.
 - Báo cáo IRR và CI 95% cho hồi quy. Dùng Permutation Importance để phân tích mức độ phụ thuộc của hiệu năng vào đặc trưng. SHAP là phần mở rộng.
 
 ## 6. Giả thuyết và kết quả kỳ vọng
@@ -114,9 +116,9 @@ Xác minh bản chụp OpenAlex và lập danh sách vấn đề cần xử lý.
 
 **Phụ trách** · A lập hồ sơ dữ liệu, B đối chiếu các vấn đề cần xử lý. Áp dụng CRISP-DM và EDA sơ bộ từ Bài 01 và Bài 04.
 
-- [ ] Kiểm tra bản CSV có 5.000 dòng, 25 thuộc tính gốc và 1.000 bài mỗi năm từ 2020 đến 2024 theo kế hoạch. Kiểm tra `paper_id` duy nhất, kiểu dữ liệu, miền giá trị, tiêu đề thiếu, `source_type` thiếu, số tác giả và số quốc gia bằng 0.
-- [ ] Ghi lại truy vấn OpenAlex Works API, bộ lọc `primary_topic.subfield.id = 1702`, loại `article`, tiếng Anh, có DOI và abstract. Ghi cách lấy mẫu theo năm, seed thu thập và ngày chụp nếu xác minh được từ nguồn. Đánh dấu thông tin chưa xác minh của bản chụp hiện có.
-- [ ] Tính lại các mốc sơ bộ trong proposal: mean 17,07, median 5, phương sai mẫu 3.340,69, cực đại 1.939, 905 bài có 0 trích dẫn, 71 chủ đề, 664 bài thiếu quốc gia, 64 bài có 0 tác giả, một bài thiếu tiêu đề và 36 bài thiếu `source_type`. Ghi chênh lệch giữa đề cương và bản CSV đang dùng nếu có.
+- [ ] Kiểm tra bản CSV có 5.000 dòng, 25 thuộc tính gốc và 1.000 bài mỗi năm từ 2020 đến 2024. Kiểm tra `paper_id` và DOI không trùng, kiểu dữ liệu, miền giá trị và giá trị thiếu. Bản mới có 67 bài có 0 tác giả, 469 bài có 0 quốc gia, 577 bài có 0 tổ chức, 18 bài thiếu `source_type` và không thiếu tiêu đề. Cột `international_collaboration` có 469 ô trống, khớp các bài có 0 quốc gia.
+- [ ] Ghi lại truy vấn OpenAlex Works API, bộ lọc `primary_topic.subfield.id = 1702`, loại `article`, tiếng Anh, có DOI và abstract. Ghi cách lấy mẫu theo năm và seed thu thập. Metadata xác nhận bắt đầu thu thập lúc 16:55:53 ngày 13/12/2026 (UTC+7), chưa ghi thời điểm kết thúc hoặc thời điểm lấy từng bài.
+- [ ] Tính lại thống kê từ CSV đang dùng và đối chiếu với mục 3 cùng `data/data_snapshot.md`. Khi so sánh với proposal, ghi rõ đó là hai mẫu khác nhau; không dùng các mốc của mẫu cũ làm kết quả cho bản mới.
 - [ ] Vẽ phân phối và boxplot trích dẫn. Kiểm tra đuôi phải, cực trị hợp lệ, tỷ lệ 0, cỡ mẫu của chủ đề và mức độ thiếu theo năm.
 - [ ] Ghi nhóm trường chính gồm thời gian xuất bản, số tác giả/quốc gia/tổ chức, OA và loại nguồn, chủ đề, số tài liệu tham khảo, độ dài tiêu đề và abstract. Phân biệt trường định danh, biến mô tả, biến đích và ứng viên đầu vào.
 
@@ -140,12 +142,24 @@ Tạo dữ liệu sạch, tài liệu mô tả biến và tập train/test dùng
 
 **Phụ trách** · B triển khai, A kiểm tra đầu ra. Áp dụng xử lý dữ liệu thiếu, biến đổi và mã hóa từ Bài 02.
 
-- [ ] Giữ lượt trích dẫn bằng 0 và các cực trị hợp lệ. Rà kiểu dữ liệu và metadata. Gán nhóm `Unknown` khi thiếu thông tin quốc gia và tránh chia cho 0 với bài có số tác giả bằng 0.
-- [ ] Tạo `authors_group`, `collaboration_type`, `multi_institution`, `missing_country_info`, `institutions_per_author` và `countries_per_author`. Rà 18 đặc trưng ứng viên theo proposal. Cân nhắc thêm `paper_age` khi có đủ thông tin ngày và kiểm tra trùng lặp thông tin thời gian.
+- [ ] Giữ các dòng thiếu metadata, lượt trích dẫn bằng 0 và các cực trị hợp lệ. Giữ số 0 ở các cột đếm gốc, tạo nhóm `Unknown` khi chưa biết thông tin tác giả/quốc gia và tránh chia cho 0. Đọc `international_collaboration` bằng kiểu Boolean có thể thiếu; không điền False cho ô trống và không gọi `.str.strip()` lên cột Boolean.
+- [ ] Tạo `authors_group`, `collaboration_type`, `multi_institution`, `missing_country_info`, `institutions_per_author` và `countries_per_author`. Giữ ô thiếu trong CSV sạch; chỉ điền khi tạo đầu vào mô hình theo bảng dưới đây. Rà 18 đặc trưng ứng viên, không mặc định dùng đồng thời tất cả. Với S4, bắt đầu bằng đặc tả gọn từ năm xuất bản, số tác giả, thông tin hợp tác và tổ chức; hai biến tỷ lệ là ứng viên bổ sung. Giữ `publication_year` và bỏ `paper_age` khỏi đầu vào mô hình vì `paper_age = 2026 - publication_year`.
 - [ ] Dùng `log1p(cited_by_count)` để thăm dò và kiểm định khi phù hợp. Dùng số đếm gốc cho Negative Binomial. Loại trường định danh, `fwci` và biến dẫn xuất từ mục tiêu khỏi đầu vào mô hình.
-- [ ] Dự kiến mã hóa nhị phân cho biến hai trạng thái, One-Hot cho OA, chủ đề và hợp tác. So sánh Ordinal và One-Hot cho nhóm tác giả trên dữ liệu huấn luyện. Rà sự phụ thuộc giữa `is_open_access` và `oa_status` khi chọn biến.
+- [ ] Mã hóa nhị phân cho biến hai trạng thái, One-Hot cho biến phân loại và chọn nhóm tham chiếu cho hồi quy. Trong một đặc tả S4, chọn `is_open_access` hoặc `oa_status`; khi đã mã hóa `collaboration_type` có nhóm `Unknown`, không thêm `missing_country_info`. Với các biến đếm và nhóm dẫn xuất còn lại, kiểm tra dư thừa trước khi dùng cùng nhau.
 - [ ] Chia train/test 80/20, phân tầng theo `publication_year`, seed 42 theo tài liệu phân công. Lưu một dòng cho mỗi `paper_id` với cột `split` là `train` hoặc `test`. Fit các bước học tham số trong train, hoặc trong phần train của từng fold khi cross-validation. Dùng validation trong train cho quyết định mô hình và giữ test đến lần đánh giá cuối.
-- [ ] Lặp lại EDA sau làm sạch, kiểm tra thay đổi số dòng, mức độ thiếu, miền giá trị, phân phối, tỷ lệ theo năm và nhóm hiếm. Ghi lại quy tắc làm sạch và quyết định giữ hoặc loại đặc trưng.
+- [ ] Rà nhóm hiếm trước khi mã hóa mô hình: `source_type` hiện có 14 bài `conference`, 85 bài `repository`, 4.883 bài `journal` và 18 ô thiếu; 10 chủ đề có dưới 20 bài. Nhóm có dưới 20 bài trên train có thể gộp thành `Other`; giữ `Unknown` riêng và xử lý nhãn chưa gặp khi áp dụng lên validation/test.
+- [ ] Lặp lại EDA sau làm sạch, kiểm tra thay đổi số dòng, mức độ thiếu, miền giá trị và phân phối. Ghi quy tắc làm sạch, các đặc trưng được chọn và số dòng thực tế dùng cho từng mô hình.
+
+Các quy tắc sau chỉ áp dụng trong pipeline mô hình nếu dùng biến tương ứng; không ghi đè giá trị thiếu trong CSV sạch.
+
+| Biến | Xử lý đầu vào mô hình |
+| --- | --- |
+| `multi_institution` | Chuyển thành ba nhóm: một tổ chức / nhiều tổ chức / `Unknown` |
+| `institutions_per_author` | Điền trung vị trên train, kèm cờ thiếu thông tin tổ chức |
+| `countries_per_author` | Điền trung vị trên train, dùng `missing_country_info` để nhận diện thiếu metadata quốc gia |
+| `source_type` | Điền nhãn `Unknown` rồi mã hóa phân loại |
+
+Không điền 0 cho hai biến tỷ lệ. Học trung vị và bộ mã hóa từ train, hoặc phần train của từng fold. Nếu cờ thiếu đã được biểu diễn bởi một nhóm `Unknown` trong S4, tránh thêm cột trùng thông tin. Các biến số khác nếu được chọn cũng cần quy tắc xử lý thiếu trước khi fit mô hình.
 
 **Đầu ra**
 
@@ -168,7 +182,7 @@ Hoàn thành EDA, kiểm định và hai hướng mô hình hóa cho G1–G5.
 
 ##### S1 — Tổng quan và thời gian · A, tuần 1
 
-- [ ] Chạy `02_S1_Overview.ipynb`. Tính N, mean, median, IQR, tỷ lệ 0 trên toàn mẫu và theo năm. Dùng histogram, boxplot và biểu đồ đường, đối chiếu thang gốc với `log1p`. Dùng Spearman cho xu hướng theo năm và Kruskal–Wallis để kiểm tra khác biệt phân phối giữa các năm. Dùng kết quả để xác định cách kiểm soát thời gian tích lũy trong S4.
+- [ ] Chạy `02_S1_Overview.ipynb`. Tính N, mean, median, IQR, tỷ lệ 0 và P95/P99 trên toàn mẫu và theo năm. Dùng histogram, boxplot và biểu đồ đường, đối chiếu thang gốc với `log1p`. Dùng Spearman cho xu hướng theo năm và Kruskal–Wallis để kiểm tra khác biệt phân phối. Kiểm tra các bài trích dẫn cực cao, giữ cực trị hợp lệ và xem độ nhạy của thống kê khi cần. Không giả định trích dẫn giảm đều qua các năm.
 
 **Đầu ra S1**
 
@@ -177,7 +191,7 @@ Hoàn thành EDA, kiểm định và hai hướng mô hình hóa cho G1–G5.
 
 ##### S2 — Tác giả và hợp tác · A, tuần 2
 
-- [ ] Chạy `03_S2_Collaboration.ipynb`. Phân nhóm dựa trên phân phối và cỡ mẫu. So sánh hợp tác trong một quốc gia và hợp tác quốc tế, trình bày riêng nhóm `Unknown`. Dùng scatter, boxplot, pivot theo năm, Spearman cho biến đếm, Mann–Whitney U cho hai nhóm và Kruskal–Wallis cho nhiều nhóm khi phù hợp. Báo cáo N, p-value, độ lớn hiệu ứng và biến ứng viên cho S4.
+- [ ] Chạy `03_S2_Collaboration.ipynb`. Phân nhóm dựa trên phân phối và cỡ mẫu. So sánh hợp tác trong một quốc gia và hợp tác quốc tế, trình bày riêng nhóm `Unknown`. Dùng scatter, boxplot, pivot theo năm, Spearman cho biến đếm, Mann–Whitney U cho hai nhóm và Kruskal–Wallis cho nhiều nhóm khi phù hợp. Báo cáo N, p-value và độ lớn hiệu ứng; phân biệt mối liên hệ quan sát được với tác động nhân quả. Các quyết định chọn biến S4 dựa trên quan hệ với trích dẫn phải được kiểm tra trong train.
 
 **Đầu ra S2**
 
@@ -186,7 +200,7 @@ Hoàn thành EDA, kiểm định và hai hướng mô hình hóa cho G1–G5.
 
 ##### S3 — Truy cập mở và chủ đề · B, tuần 2
 
-- [ ] Chạy `04_S3_Group_Analysis.ipynb`. So sánh Open Access với Closed Access, rồi xem các trạng thái OA đủ mẫu. Chọn 5–8 chủ đề theo tần suất, trình bày boxplot, grouped bar và đối chiếu theo năm. Ghi giả thuyết, thang đo, tính độc lập, phân phối phần dư và kiểm tra Levene. Chọn ANOVA/Tukey HSD, Welch ANOVA/Games–Howell hoặc Kruskal–Wallis/Dunn có hiệu chỉnh tùy giả định. Với Kruskal–Wallis, diễn giải kết quả theo phân phối hoặc thứ hạng. Báo cáo N, p-value, độ lớn hiệu ứng, khoảng tin cậy phù hợp và hiệu chỉnh nhiều phép so sánh.
+- [ ] Chạy `04_S3_Group_Analysis.ipynb`. So sánh Open Access với Closed Access, rồi xem sáu trạng thái OA hiện có: `bronze`, `closed`, `diamond`, `gold`, `green`, `hybrid`. Chọn lại 5–8 chủ đề theo tần suất của mẫu mới, ghi số bài và tỷ lệ mẫu được bao phủ; kết luận về chủ đề chỉ áp dụng cho các nhóm được chọn. Trình bày boxplot, grouped bar và đối chiếu theo năm. Hai nhóm OA/Closed hiện cùng trung vị 8, nên cần xem cả phân phối và độ lớn hiệu ứng. Ghi giả thuyết, thang đo, tính độc lập, phân phối phần dư và kiểm tra Levene. Chọn ANOVA/Tukey HSD, Welch ANOVA/Games–Howell hoặc Kruskal–Wallis/Dunn có hiệu chỉnh tùy giả định. Với Kruskal–Wallis, diễn giải kết quả theo phân phối hoặc thứ hạng. Báo cáo N, p-value, độ lớn hiệu ứng, khoảng tin cậy phù hợp và hiệu chỉnh nhiều phép so sánh.
 
 **Đầu ra S3**
 
@@ -195,7 +209,7 @@ Hoàn thành EDA, kiểm định và hai hướng mô hình hóa cho G1–G5.
 
 ##### S4 — Hồi quy đa biến và giải thích · A, tuần 3
 
-- [ ] Chạy `05_S4_Regression.ipynb`. Tổng hợp biến ứng viên từ S1–S3 với kiến thức nghiệp vụ. Kiểm tra Pearson/Spearman, VIF, nhóm tham chiếu và biến thời gian dư thừa. Giữ năm xuất bản để kiểm soát thời gian khi phù hợp với đặc tả. Fit Poisson và Negative Binomial trên train, so sánh độ phù hợp, quá phân tán có điều kiện và phần dư. Báo cáo hệ số, IRR, CI 95%, p-value và đối chiếu các mối liên hệ quan sát ở S1–S3.
+- [ ] Chạy `05_S4_Regression.ipynb`. Chọn biến từ kiến thức nghiệp vụ và kiểm tra trong train, theo quy tắc ở mục 5 và giai đoạn 3. Kiểm tra Pearson/Spearman, VIF và nhóm tham chiếu; giữ năm xuất bản để kiểm soát thời gian. Fit Poisson và Negative Binomial trên train, so sánh độ phù hợp và kiểm tra quá phân tán có điều kiện, phần dư, hội tụ cùng các bài có ảnh hưởng lớn. Ghi cách ước lượng tham số phân tán `alpha` của Negative Binomial. Chọn mô hình dựa trên chẩn đoán sau khi fit, không chỉ từ tỷ lệ phương sai/trung bình toàn mẫu. Báo cáo N, hệ số, IRR, CI 95%, p-value và đối chiếu với S1–S3.
 
 **Đầu ra S4**
 
@@ -205,7 +219,7 @@ Hoàn thành EDA, kiểm định và hai hướng mô hình hóa cho G1–G5.
 
 ##### S5 — Huấn luyện mô hình ước lượng · B, tuần 3
 
-- [ ] Bắt đầu `06_S5_Evaluation.ipynb`. Tính baseline bằng trung bình trích dẫn theo năm trên train. Huấn luyện Random Forest Regression, chọn cấu hình bằng validation hoặc cross-validation trong train, rồi sinh dự đoán test trên thang lượt trích dẫn gốc. Ghi tập đặc trưng và cấu hình cuối để tái lập.
+- [ ] Bắt đầu `06_S5_Evaluation.ipynb`. Tính baseline bằng trung bình trích dẫn theo năm trên train. Huấn luyện Random Forest Regression với pipeline xử lý thiếu và mã hóa đã nêu ở giai đoạn 3; chọn cấu hình bằng MAE trên validation hoặc cross-validation trong train, rồi sinh dự đoán test trên thang lượt trích dẫn gốc. Ghi tập đặc trưng và cấu hình cuối để tái lập.
 
 **Đầu ra S5**
 
@@ -225,7 +239,7 @@ Hoàn thành EDA, kiểm định và hai hướng mô hình hóa cho G1–G5.
 - [ ] Ghép hai tệp dự đoán với số trích dẫn thực theo `paper_id`. Kiểm tra ID duy nhất, đủ dòng, đúng tập test và cùng thang đo.
 - [ ] Tính MAE, RMSE, R² cho baseline theo năm, Negative Binomial và Random Forest trên cùng mẫu. Ghi số quan sát và mức chênh lệch so với baseline.
 - [ ] Xem sai số theo năm và nhóm trích dẫn. Dùng Permutation Importance và ghi rõ tập dữ liệu dùng để tính. SHAP là phần mở rộng nếu còn thời gian.
-- [ ] Trả lời G5 theo số liệu thực tế, kể cả khi mô hình kém baseline. Đối chiếu kết quả S1–S3 với IRR của S4. Khi cần sửa mô hình, quay lại train/validation và ghi lại quyết định. Trình bày giới hạn do mẫu cân bằng, phạm vi bộ lọc OpenAlex, metadata thiếu và thời điểm đo.
+- [ ] Trả lời G5 theo số liệu thực tế, kể cả khi mô hình kém baseline. Đối chiếu kết quả S1–S3 với IRR của S4. Hoàn tất điều chỉnh mô hình trên train/validation trước khi đánh giá test; không dùng điểm test để chọn lại cấu hình. Trình bày giới hạn do mẫu cân bằng, phạm vi bộ lọc OpenAlex, metadata thiếu và thời điểm đo.
 
 **Đầu ra**
 
@@ -294,7 +308,7 @@ Báo cáo dự kiến có 9 trang nội dung gồm giới thiệu 0,5 trang, mô
 
 ### 11.1. Cấu trúc thư mục dự kiến
 
-Cây dưới đây là cấu trúc đích, giữ nguyên tên hai PDF tham chiếu. Hiện có [CSV gốc](Data/openalex_ai_papers.csv) và [notebook thu thập](Data/cao_data_OpenAlex.ipynb) trong thư mục `Data/`. Khi tổ chức lại, chuyển CSV vào `data/raw/` và notebook thu thập vào `notebooks/collection/`, đồng thời cập nhật đường dẫn xuất CSV trong notebook. Trên Windows, dùng tên tạm khi đổi `Data` thành `data`.
+Cây dưới đây là cấu trúc đích, giữ nguyên tên hai PDF tham chiếu. Hiện có [CSV gốc](data/raw/openalex_ai_papers.csv) và [notebook thu thập](notebooks/Data_Collection.ipynb). Toàn bộ code cào nằm trong notebook và lưu các bản thu thập mới riêng trong `data/raw/collections/`; xem mục 11.4 để chạy trên VS Code.
 
 ```text
 Đồ án/
@@ -311,7 +325,7 @@ Cây dưới đây là cấu trúc đích, giữ nguyên tên hai PDF tham chi�
 │   ├── data_dictionary.md
 │   └── data_snapshot.md
 ├── notebooks/
-│   ├── collection/cao_data_OpenAlex.ipynb
+│   ├── Data_Collection.ipynb
 │   ├── 00_Data_Understanding.ipynb
 │   ├── 01_Data_Preparation.ipynb
 │   ├── 02_S1_Overview.ipynb
@@ -334,7 +348,7 @@ Cây dưới đây là cấu trúc đích, giữ nguyên tên hai PDF tham chi�
     └── slides.pptx
 ```
 
-Luồng chạy chính là `00 → 01 → 02–04 → 05 → 06 → dashboard và báo cáo`. Ba notebook `02–04` có thể chạy song song sau khi có dữ liệu sạch. `06` có thể chuẩn bị baseline và Random Forest song song với `05`, rồi ghép dự đoán khi S4 bàn giao.
+Luồng chạy chính là `00 → 01 → 02–04 → 05 → 06 → dashboard và báo cáo`. Các bảng và diễn giải hiện có của `00–04` vẫn thuộc mẫu cũ; cần sửa bước nhận diện cột Boolean ở notebook `01`, tạo lại CSV sạch và split, rồi chạy lại các notebook với dữ liệu mới. Ba notebook `02–04` có thể chạy song song sau khi có dữ liệu sạch. `06` có thể chuẩn bị baseline và Random Forest song song với `05`, rồi ghép dự đoán khi S4 bàn giao.
 
 ### 11.2. Quy ước bàn giao
 
@@ -342,7 +356,7 @@ Luồng chạy chính là `00 → 01 → 02–04 → 05 → 06 → dashboard và
 
 - Giữ CSV gốc theo bản chụp; ghi thông tin truy vấn, thời điểm chụp nếu biết và seed lấy mẫu trong `data/data_snapshot.md`.
 - Lưu bảng, biểu đồ và dự đoán ở ba thư mục con của `outputs/`. Tệp dự đoán chứa một dòng trên mỗi `paper_id`; bảng tổng hợp ghi phạm vi, cỡ mẫu và thang đo.
-- Ghi seed, đặc trưng, cấu hình và cách chọn mô hình trong notebook tương ứng. Khi chạy lại trên một bản chụp mới, lưu kết quả sao cho truy được bản dữ liệu đã dùng.
+- Ghi seed, đặc trưng, cấu hình và cách chọn mô hình trong notebook tương ứng. Khi đổi dữ liệu đầu vào, chạy lại các bảng, biểu đồ và diễn giải liên quan trước khi đưa vào báo cáo.
 - Đặt phần tiền xử lý dùng chung trong `src/`. Dùng notebook để điều phối bước chạy, kiểm tra đầu vào và diễn giải kết quả.
 
 ### 11.3. Chạy từ máy cá nhân
@@ -355,4 +369,14 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run dashboard/app.py
 ```
 
-Dùng kernel từ `.venv` để chạy notebook. Notebook thu thập chỉ cần chạy khi nhóm muốn tái thu thập. Khi đó, dùng biến môi trường `OPENALEX_API_KEY` và lưu bản chụp mới riêng để đối chiếu. Thêm `.env.example` nếu nhóm chia sẻ cấu hình thu thập và đưa `.env`, `.venv/`, `__pycache__/` cùng checkpoint Jupyter vào `.gitignore`.
+Dùng kernel từ `.venv` để chạy notebook. Notebook thu thập chỉ cần chạy khi nhóm muốn tái thu thập.
+
+### 11.4. Thu thập trên VS Code
+
+Mở `notebooks/Data_Collection.ipynb`, chọn kernel `.venv` có `requests`, `pandas` và `ipykernel`, rồi chạy các cell theo thứ tự. Toàn bộ code cào nằm ngay trong notebook; không cần `collection.py` hay Colab.
+
+Cell **Nhập API key** dùng `getpass` để nhập ẩn. Không dán key vào code. Cấu hình mặc định lấy 1.000 bài mỗi năm 2020–2024 theo bộ lọc AI/article/tiếng Anh/có DOI và abstract, giữ schema 25 cột.
+
+Mỗi lần chạy với `RESUME_DIR = None` tạo một thư mục mới trong `data/raw/collections/`, gồm `metadata.json`, checkpoint `papers_<nam>.csv` và CSV cuối `openalex_ai_papers.csv`. CSV cũ không bị ghi đè. Nếu bị ngắt, điền đường dẫn thư mục lần cào vào `RESUME_DIR`, giữ nguyên cấu hình và chạy lại các cell từ đầu. Checkpoint JSON của phiên bản trước vẫn có thể được đọc để chạy tiếp. Dữ liệu của một lần chạy tiếp có thể được lấy ở nhiều thời điểm.
+
+Sau khi chọn bản mới để phân tích, cập nhật `RAW_DATA_PATH` trong `src/config.py` tới CSV mới rồi chạy lại các notebook từ `00`.

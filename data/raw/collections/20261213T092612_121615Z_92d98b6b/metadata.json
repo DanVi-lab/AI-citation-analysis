@@ -1,0 +1,32 @@
+{
+  "run_id": "20261213T092612_121615Z_92d98b6b",
+  "configuration": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "per_year": 1000,
+    "per_page": 100,
+    "seed": 42,
+    "max_batches_per_year": 100,
+    "request_delay": 0.25,
+    "filter": "primary_topic.subfield.id:1702,type:article,has_doi:true,has_abstract:true,language:en",
+    "select": "id,doi,title,publication_year,publication_date,publication_date_precision,language,type,primary_topic,authorships,is_authors_truncated,countries_distinct_count,institutions_distinct_count,open_access,primary_location,referenced_works_count,abstract_inverted_index,cited_by_count,fwci",
+    "schema_version": "v3-local-snapshots"
+  },
+  "started_at_utc": "2026-12-13T09:26:12.121761+00:00",
+  "reference_year": 2026,
+  "status": "interrupted",
+  "attempts": [
+    {
+      "started_at_utc": "2026-12-13T09:26:12.218991+00:00",
+      "error_type": "KeyboardInterrupt",
+      "finished_at_utc": "2026-12-13T09:31:22.748511+00:00"
+    }
+  ],
+  "paper_age_definition": "reference_year - publication_year (calendar years)",
+  "sampling": "Independent samples per year/batch; deduplicate by paper_id and retain the first per_year unique works."
+}

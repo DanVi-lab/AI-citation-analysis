@@ -1,0 +1,5 @@
+﻿comparison,test,n,statistic,p_value,effect_type,effect_size
+Số tác giả,Spearman,4933,0.3611757115978166,6.768242077159058e-152,Spearman rho,0.3611757115978166
+Số quốc gia,Spearman,4531,0.23443348333802214,1.2888431369754067e-57,Spearman rho,0.23443348333802214
+Nhóm số tác giả,Kruskal–Wallis,4933,636.6966888621145,1.1159829351762425e-137,Epsilon-squared,0.12909503018291046
+Quốc tế so với một quốc gia,Mann–Whitney U,4531,2448164.0,7.61687140241245e-55,Rank-biserial,0.31371690438627553

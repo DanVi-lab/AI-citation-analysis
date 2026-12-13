@@ -1,0 +1,71 @@
+{
+  "run_id": "20261213T094233_807067Z_5e1d2781",
+  "configuration": {
+    "years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ],
+    "per_year": 1000,
+    "per_page": 100,
+    "seed": 42,
+    "max_batches_per_year": 100,
+    "request_delay": 0.25,
+    "filter": "primary_topic.subfield.id:1702,type:article,has_doi:true,has_abstract:true,language:en",
+    "select": "id,doi,title,publication_year,publication_date,publication_date_precision,language,type,primary_topic,authorships,is_authors_truncated,countries_distinct_count,institutions_distinct_count,open_access,primary_location,referenced_works_count,abstract_inverted_index,cited_by_count,fwci",
+    "schema_version": "v3-local-snapshots"
+  },
+  "started_at_utc": "2026-12-13T09:42:33.807280+00:00",
+  "reference_year": 2026,
+  "status": "complete",
+  "attempts": [
+    {
+      "started_at_utc": "2026-12-13T09:42:33.816871+00:00",
+      "finished_at_utc": "2026-12-13T09:44:38.077684+00:00"
+    }
+  ],
+  "paper_age_definition": "reference_year - publication_year (calendar years)",
+  "sampling": "Independent samples per year/batch; deduplicate by paper_id and retain the first per_year unique works.",
+  "completed_at_utc": "2026-12-13T09:44:38.072868+00:00",
+  "rows": 5000,
+  "columns": [
+    "paper_id",
+    "doi",
+    "title",
+    "publication_year",
+    "publication_month",
+    "paper_age",
+    "language",
+    "paper_type",
+    "primary_topic",
+    "subfield",
+    "field",
+    "authors_count",
+    "countries_count",
+    "institutions_count",
+    "international_collaboration",
+    "is_open_access",
+    "oa_status",
+    "journal_or_conference",
+    "source_type",
+    "reference_count",
+    "has_abstract",
+    "abstract_word_count",
+    "title_word_count",
+    "cited_by_count",
+    "fwci"
+  ],
+  "counts_by_year": {
+    "2020": 1000,
+    "2021": 1000,
+    "2022": 1000,
+    "2023": 1000,
+    "2024": 1000
+  },
+  "first_record_fetched_at_utc": "2026-12-13T09:42:41.418908+00:00",
+  "last_record_fetched_at_utc": "2026-12-13T09:44:37.964977+00:00",
+  "csv_sha256": "29658fdc3e199a24953dff670c45c00b78602c8e1125b056fb5387cfc10d3c12",
+  "output_file": "openalex_ai_papers.csv"
+}
