@@ -1,5 +1,7 @@
 """Deterministic features shared by data preparation and analysis."""
 
+from collections.abc import Sequence
+
 import numpy as np
 import pandas as pd
 
@@ -34,3 +36,21 @@ def add_paper_features(papers: pd.DataFrame) -> pd.DataFrame:
     # For plots and exploratory tests only.
     clean["log_citations"] = np.log1p(clean["cited_by_count"])
     return clean
+
+
+def prepare_model_features(
+    papers: pd.DataFrame, categorical_columns: Sequence[str]
+) -> pd.DataFrame:
+    """Prepare requested categories without fitting imputers or modifying clean data.
+
+    Derive institution_group when requested; numeric missing values remain for
+    imputers fitted within each model's training fold.
+    """
+    prepared = papers.copy()
+    if "institution_group" in categorical_columns:
+        prepared["institution_group"] = prepared["multi_institution"].map(
+            {False: "Single institution", True: "Multiple institutions"}
+        ).fillna("Unknown")
+    for column in categorical_columns:
+        prepared[column] = prepared[column].astype("string").fillna("Unknown").astype(str)
+    return prepared

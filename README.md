@@ -335,7 +335,8 @@ Cây dưới đây là cấu trúc đích, giữ nguyên tên hai PDF tham chi�
 │   └── 06_S5_Evaluation.ipynb
 ├── src/
 │   ├── config.py
-│   └── preprocessing.py
+│   ├── preprocessing.py
+│   └── modeling_data.py
 ├── outputs/
 │   ├── tables/
 │   ├── figures/
@@ -358,6 +359,7 @@ Luồng chạy chính là `00 → 01 → 02–04 → 05 → 06 → dashboard và
 - Lưu bảng, biểu đồ và dự đoán ở ba thư mục con của `outputs/`. Tệp dự đoán chứa một dòng trên mỗi `paper_id`; bảng tổng hợp ghi phạm vi, cỡ mẫu và thang đo.
 - Ghi seed, đặc trưng, cấu hình và cách chọn mô hình trong notebook tương ứng. Khi đổi dữ liệu đầu vào, chạy lại các bảng, biểu đồ và diễn giải liên quan trước khi đưa vào báo cáo.
 - Đặt phần tiền xử lý dùng chung trong `src/`. Dùng notebook để điều phối bước chạy, kiểm tra đầu vào và diễn giải kết quả.
+- S4–S5 dùng `load_model_data()` trong `src/modeling_data.py` để đọc, kiểm tra và ghép phân tập đã lưu; dùng `validate_predictions()` để kiểm tra bảng dự đoán theo ID test. `prepare_model_features()` trong `src/preprocessing.py` tạo nhóm tổ chức và chuẩn hóa nhãn thiếu cho các biến phân loại được chọn; các bước điền thiếu số và mã hóa vẫn fit trong từng fold train.
 
 ### 11.3. Chạy từ máy cá nhân
 
